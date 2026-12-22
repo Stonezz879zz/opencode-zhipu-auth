@@ -309,3 +309,26 @@ sendChat():
 - Agent 模式：`chat_agent` / `engine_agent` 端点在线存在且需要真实账号积分（访客返回 `-1001`）；简单文本任务的非流式/流式成功路径已用真实账号验证，但复杂多步任务、云端内置工具调用/结果、图片/文件产物与 `intervene` 等分支仍依赖前端源码与模拟帧测试；线上若新增内容类型、状态或场景字段，需同步更新 `src/qingyan/stream.mjs`、`models.mjs`、`prompt.mjs`。桌面端本地 `work_agent`（设备绑定/权限/Electron 桥）不在纯网页协议范围内。
 - 开放平台余额/配额接口为控制台内部接口，字段可能变化；解析失败会返回 `signIn: "kept"` 的可读错误，不影响模型推理。
 - 多账号：每个账号独立 Cookie Jar，按 uid / accountId / deviceId / refresh / access 依次作为键；`rotating: true` 让 Magpie 不把一次性刷新令牌同步到其他电脑。
+
+## 11. 发布到 Magpie 插件市场
+
+Magpie 的插件分发分为官方注册表与第三方插件：
+
+- **官方 `registry.json`**：只收录 `magpie-community/plugins` 仓库 `packages/` 下由维护者自己维护的包，不接受外部新包；`@magpie-community/*` scope 也只能由维护者发布。
+- **第三方（Unofficial）**：本插件使用独立包名 `opencode-zhipu-auth`，通过 **公开 GitHub 仓库 + `magpie-plugin` topic** 与 **npm 发布**上架；Magpie 的 Plugins 页面会从 GitHub topic 与 npm 搜索索引展示（标注未由 Magpie 审核）。
+
+发布清单与已执行步骤（2026-12-22）：
+
+- [x] `npm run check` 通过：83 项测试全部通过。
+- [x] `opencode2.mjs` 与 `packages/dtmaas/opencode2.mjs`（magpie-community/plugins `scripts/opencode2.mjs`）字节一致；`main` 只导出函数；`index.mjs` 的 helper 均在 `_internal` / `_qingyan`。
+- [x] `package.json`：`name: "opencode-zhipu-auth"`、`version: "0.2.0"`、`license: "MIT"`、`author: "Stonezz879zz"`、`publishConfig.registry: "https://registry.npmjs.org/"`、`publishConfig.access: "public"`、`repository/homepage/bugs` 指向 <https://github.com/Stonezz879zz/opencode-zhipu-auth>；内联 SVG base64 `magpie.icon`（814 字节）；`magpie.summary` zh 229 字节 / en 174 字节（≤300）；`npm pack` 共 25 个文件、93.1 KB（含 `opencode2.mjs`、`src/`、`docs/`、`README.md`、`LICENSE`，不含 `test/`）。
+- [x] README 明确：npm / GitHub / 本地目录三种安装命令、第三方非官方声明、双供应商登录方式、Agent 模型与限制、权限与额度、测试与验证。
+- [x] 在插件根目录初始化 Git 仓库（分支 `main`），提交 `caa05ca Initial release: Zhipu Qingyan and Zhipu Open Platform provider plugin for Magpie and OpenCode`。
+- [x] 使用 `gh repo create Stonezz879zz/opencode-zhipu-auth --public --source . --remote origin --push` 创建并推送公开仓库 <https://github.com/Stonezz879zz/opencode-zhipu-auth>。
+- [x] 添加 GitHub topics：`magpie-plugin`、`opencode`、`opencode-plugin`、`magpie`、`zhipu`、`chatglm`。
+- [x] 使用 npm 官方账号与 Granular Token（stage-only）执行 `npm stage publish --registry=https://registry.npmjs.org/ --access public`，上传 `opencode-zhipu-auth@0.2.0`，stage id `c3d7c238-b4fd-49e1-8f57-443ce14d3e47`（shasum `b06daec26312d3846971042b8be9410fb6afe0b8`，tag `latest`，public，状态 `validating`）。
+  - 在 npmjs.com Staged Packages 完成 2FA 批准前，registry 仅显示占位版本 `0.0.0-stage`；批准后 `dist-tags.latest` 才会变为 `0.2.0`。
+- [ ] 批准后核验：`npm view opencode-zhipu-auth version --registry=https://registry.npmjs.org/` 返回 `0.2.0`；<https://usemagpie.ai/p/opencode-zhipu-auth> 与 <https://usemagpie.ai/p/github/Stonezz879zz/opencode-zhipu-auth> 返回 HTTP 200 并展示本插件；全新隔离 Magpie 沙箱中 `magpie plugin add opencode-zhipu-auth` 与 `magpie plugin add github:Stonezz879zz/opencode-zhipu-auth` 均安装成功并识别 `provides: ["zhipuai", "zhipu-qingyan"]`。
+- [ ] 每次发布新版本：更新 `version` → `npm run check` → 提交并推送 GitHub → `npm stage publish --registry=https://registry.npmjs.org/ --access public` → 在 npmjs.com 批准 2FA；GitHub topic 保持 `magpie-plugin`。
+
+发布说明需注明：`zhipu-qingyan` 使用清言消费端网页版非公开接口，协议与风控可能变化；Agent 模型需要真实账号网页版积分；浏览器登录依赖本机 Chromium 系浏览器与运行时 WebSocket（Node.js ≥ 22 / Bun）；本包为第三方非官方插件。
