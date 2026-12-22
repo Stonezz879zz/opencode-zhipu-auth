@@ -1,0 +1,70 @@
+{
+  "name": "opencode-zhipu-auth",
+  "version": "0.2.0",
+  "private": false,
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": {
+    ".": "./opencode2.mjs"
+  },
+  "description": "智谱开放平台 API Key 与智谱清言网页版（chatglm.cn 积分）双通道 Magpie / OpenCode 供应商插件：实时模型目录、Agent 任务模型、额度与签到、浏览器登录与流式工具调用",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "magpie-plugin",
+    "zhipu",
+    "zhipuai",
+    "qingyan",
+    "清言",
+    "chatglm",
+    "bigmodel",
+    "glm",
+    "agent",
+    "provider",
+    "credits"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Stonezz879zz/opencode-zhipu-auth.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "files": [
+    "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "src/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/zhipu.test.mjs test/qingyan-core.test.mjs test/qingyan-agent.test.mjs test/qingyan-gateway.test.mjs test/qingyan-auth.test.mjs test/integration.test.mjs",
+    "check": "node --check index.mjs && node --check opencode.mjs && node --check opencode2.mjs && node --check src/index.mjs && node --check src/common.mjs && node --check src/zhipu/plugin.mjs && node --check src/zhipu/quota.mjs && node --check src/zhipu/models.mjs && node --check src/zhipu/gateway.mjs && node --check src/zhipu/constants.mjs && node --check src/qingyan/plugin.mjs && node --check src/qingyan/chat.mjs && node --check src/qingyan/http.mjs && node --check src/qingyan/auth.mjs && node --check src/qingyan/browser.mjs && node --check src/qingyan/stream.mjs && node --check src/qingyan/prompt.mjs && node --check src/qingyan/models.mjs && node --check src/qingyan/cookies.mjs && node --check src/qingyan/sign.mjs && node --check src/qingyan/constants.mjs && node --test test/zhipu.test.mjs test/qingyan-core.test.mjs test/qingyan-agent.test.mjs test/qingyan-gateway.test.mjs test/qingyan-auth.test.mjs test/integration.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "magpie": {
+    "name": "智谱清言 / 智谱开放平台",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzExNENGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMEI4RkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMTA2IiBjeT0iMjAiIHI9IjM0IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIwLjEwIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxMTQiIHI9IjMwIiBmaWxsPSIjN0NGN0Q0IiBvcGFjaXR5PSIwLjEyIi8+CiAgPHBhdGggZD0iTTM0IDM2aDYwTDUyIDc4aDQ2djE4SDM0bDQyLTQySDM0eiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNyIgZmlsbD0iIzhDRjdEQyIvPgo8L3N2Zz4=",
+    "maxConcurrency": 3,
+    "options": {
+      "use_live_models": true,
+      "auto_delete_conversations": true
+    },
+    "summary": {
+      "zh": "智谱开放平台 API Key 与智谱清言网页版双通道：网页版消耗账号积分，支持浏览器登录、Cookie 导入、实时模型目录、积分额度与每日签到、思考档位、工具调用和流式响应。",
+      "en": "Zhipu Open Platform API key and chatglm.cn web account: browser login, cookie import, live model catalog, credits, daily check-in, reasoning levels, tool calls and streaming."
+    }
+  },
+  "author": "Stonezz879zz",
+  "homepage": "https://github.com/Stonezz879zz/opencode-zhipu-auth#readme",
+  "bugs": {
+    "url": "https://github.com/Stonezz879zz/opencode-zhipu-auth/issues"
+  }
+}
